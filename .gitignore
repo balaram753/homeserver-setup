@@ -1,0 +1,8 @@
+# Real config and credentials — never commit these
+server.conf
+credentials
+portal.conf
+
+# Local backups / logs
+*.bak-server-build
+*.log

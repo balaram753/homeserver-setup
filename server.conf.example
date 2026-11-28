@@ -1,17 +1,17 @@
 # ============================================================
-# server.conf — edit before running setup-server.sh
-# Keep this file private: chmod 600 server.conf
+# server.conf.example — copy to server.conf, then EDIT IT.
+# Never commit the real server.conf (it is gitignored).
 # ============================================================
 
 # --- Identity / network -------------------------------------
 TARGET_USER="xoker"                     # Linux user created during OS install
 HOSTNAME="xoker"                        # hostname set during OS install (informational)
 TIMEZONE="Asia/Kolkata"
-LAN_IP="10.193.202.147"                 # current/fixed LAN IP (informational)
+LAN_IP="192.168.1.50"                   # current/fixed LAN IP (informational)
 
 # --- External HDD --------------------------------------------
 # Leave HDD_UUID empty if this machine has no external disk.
-HDD_UUID="683ECD343ECCFBD6"             # from: lsblk -f
+HDD_UUID="PASTE_UUID_FROM_LSBLK"        # from: lsblk -f
 MOUNT_LABEL="New Volume"                # folder name under /media/<TARGET_USER>/
 HDD_FSTYPE="ntfs3"                      # ntfs3 | ext4 | xfs | btrfs
 SKIP_HDD="no"                           # yes to skip all disk work entirely
@@ -31,9 +31,9 @@ PWM_FAN_LEVEL="3"                       # 0-4; 3 is quiet, 4 is maximum
 PIRONMAN_INSTALLER=""                   # optional: /path/to/pironman5-install.sh
 
 # --- Credentials (CHANGE THESE) ------------------------------
-ADMIN_PASSWORD="Pironman5@2026"         # Portainer + Nextcloud admin
-QB_PASSWORD="pironman5"                 # qBittorrent WebUI (min 6 chars)
-SAMBA_PASSWORD="root"                   # Samba password for TARGET_USER
+ADMIN_PASSWORD="CHANGE_ME_ADMIN_PASS"   # Portainer + Nextcloud admin
+QB_PASSWORD="CHANGE_ME_QB_PASS"         # qBittorrent WebUI (min 6 chars)
+SAMBA_PASSWORD="CHANGE_ME_SAMBA_PASS"   # Samba password for TARGET_USER
 
 # --- Optional remote access ----------------------------------
-TAILSCALE_HOSTNAME=""                   # e.g. xoker.tailf0c4be.ts.net (for Nextcloud trust)
+TAILSCALE_HOSTNAME=""                   # e.g. your-host.ts.net (for Nextcloud trust)

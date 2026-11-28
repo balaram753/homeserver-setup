@@ -72,7 +72,7 @@ and Samba share are added only if missing, configs are backed up before edits.
 | `TARGET_USER` | Linux user created during OS install | `xoker` |
 | `HOSTNAME` | Hostname (set during OS install, re-applied) | `xoker` |
 | `TIMEZONE` | System timezone | `Asia/Kolkata` |
-| `LAN_IP` | Current LAN IP (used in URLs / trusted domains) | `10.193.202.147` |
+| `LAN_IP` | Current LAN IP (used in URLs / trusted domains) | `192.168.1.50` |
 | `HDD_UUID` | External disk UUID from `lsblk -f`; empty = no disk | `683ECD...` |
 | `MOUNT_LABEL` | Mount folder under `/media/<user>/` | `New Volume` |
 | `HDD_FSTYPE` | Filesystem of external disk | `ntfs3` / `ext4` |
@@ -81,13 +81,14 @@ and Samba share are added only if missing, configs are backed up before edits.
 | `ENABLE_ALWAYS_ON_FAN` | Pi only — keep PWM fan spinning regardless of temp | `no` |
 | `PWM_FAN_LEVEL` | Fan level for the always-on watchdog (0–4) | `3` |
 | `PIRONMAN_INSTALLER` | Path to official installer if not installed yet | `/tmp/pironman5-install.sh` |
-| `ADMIN_PASSWORD` | Portainer + Nextcloud admin | `Pironman5@2026` |
-| `QB_PASSWORD` | qBittorrent WebUI (min 6 chars) | `pironman5` |
-| `SAMBA_PASSWORD` | Samba password for `TARGET_USER` | `root` |
-| `TAILSCALE_HOSTNAME` | Tailnet DNS name for Nextcloud trust | `xoker.tailf0c4be.ts.net` |
+| `ADMIN_PASSWORD` | Portainer + Nextcloud admin | `CHANGE_ME_ADMIN_PASS` |
+| `QB_PASSWORD` | qBittorrent WebUI (min 6 chars) | `CHANGE_ME_QB_PASS` |
+| `SAMBA_PASSWORD` | Samba password for `TARGET_USER` | `CHANGE_ME_SAMBA_PASS` |
+| `TAILSCALE_HOSTNAME` | Tailnet DNS name for Nextcloud trust | `your-host.ts.net` |
 
-> **Security:** `server.conf` contains passwords. Keep it `chmod 600`, do not
-> commit it to git or share it publicly. Change the example passwords.
+> **Security:** copy `server.conf.example` to `server.conf` and keep the real
+> file private (`chmod 600`). `server.conf` is gitignored and must never be
+> committed. Rotate any password that was ever pushed to GitHub.
 
 ---
 
